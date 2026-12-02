@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【报告标题】</title>
+<style>
+/* 哑光质感 · 报告外壳（matte shell）
+   —— 供各 skill 的单文件 HTML 产物内联使用。零外部依赖。
+   铁律：全页最多 2 处、总面积 ≤2% 的"亮"（.gloss 类），其余一律哑光。 */
+:root{
+  --ground:#e3dccd; --ground-deep:#d8d0be; --surface:#f9f6f0;
+  --ink:#161412; --ink-2:#332e26; --ink-3:#4e4638;
+  --clay:#74332a; --clay-deep:#5b261e;
+  --brass:#8d7550; --brass-ink:#6a532c; --hair:#c6bca8;
+  --up:#9c3226; --down:#2f6350;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","Times New Roman",Georgia,serif;
+  --num:var(--sans);
+  --rise:0 1px 0 rgba(27,25,22,.03), 0 10px 30px rgba(60,48,30,.09);
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--ground);color:var(--ink);line-height:1.82;font-size:16px;
+  font-family:var(--sans);-webkit-font-smoothing:antialiased;}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.45;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");}
+.hero{position:relative;min-height:clamp(190px,27vh,300px);display:flex;align-items:flex-end;
+  background:var(--ground-deep);border-bottom:1px solid var(--hair);}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--brass);} /* L3 唯一亮点① */
+.hero-inner{position:relative;z-index:2;width:100%;max-width:900px;margin:0 auto;padding:clamp(16px,3.4vw,36px);}
+.hero-tag{display:inline-block;font-size:13.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-ink);
+  border:1px solid var(--hair);padding:5px 12px;border-radius:2px;margin-bottom:12px;}
+.hero h1{font-size:clamp(23px,4.8vw,40px);line-height:1.2;margin:0 0 8px;font-weight:700;font-family:var(--serif);letter-spacing:-.01em;}
+.hero .sub{font-size:clamp(15px,2vw,18px);color:var(--ink-2);max-width:54ch;}
+.hero .byline{margin-top:12px;font-size:14.5px;color:var(--ink-3);}
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:clamp(14px,2.8vw,24px) clamp(13px,3vw,24px) 30px;}
+section{position:relative;background:var(--surface);border:1px solid var(--hair);border-radius:4px;
+  padding:clamp(21px,3vw,27px) clamp(16px,3vw,24px) clamp(15px,2.6vw,21px);margin-bottom:14px;box-shadow:var(--rise);}
+.bookmark{position:absolute;top:-12px;left:clamp(16px,3vw,24px);display:flex;align-items:center;
+  background:var(--ink);color:var(--surface);font-weight:600;font-size:14px;padding:6px 14px 8px;border-radius:3px 3px 0 0;}
+.bookmark::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;
+  background:linear-gradient(135deg,var(--ink) 50%,transparent 51%) left/14px 9px no-repeat,
+             linear-gradient(225deg,var(--ink) 50%,transparent 51%) right/14px 9px no-repeat;}
+.bookmark .num{opacity:.6;margin-right:8px;}
+.sec-title{font-size:clamp(22px,3.3vw,29px);margin:7px 0 3px;font-weight:700;font-family:var(--serif);letter-spacing:-.01em;}
+.sec-title .en{display:block;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+  font-weight:400;margin-bottom:4px;font-family:var(--sans);}
+.lead{color:var(--ink-2);font-size:17px;margin-top:5px;}
+.note{font-size:14.5px;color:var(--ink-3);margin-top:8px;line-height:1.75;}
+h3{font-size:18px;margin:18px 0 6px;font-family:var(--serif);}
+h4{font-size:16.5px;margin:12px 0 4px;font-family:var(--serif);}
+p{margin:8px 0;} ul{margin:8px 0;padding-left:20px;} li{margin:5px 0;}
+b,strong{font-weight:600;}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--ground-deep);padding:1px 5px;border-radius:3px;}
+.one-liner{margin-top:12px;font-size:clamp(17px,2.4vw,20px);line-height:1.7;color:var(--clay-deep);
+  font-family:var(--serif);border-top:1px dashed var(--hair);padding-top:12px;}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:11px 20px;margin-top:12px;}
+.meta-grid .cell{border-left:2px solid var(--brass);padding-left:12px;}
+.meta-grid .k{font-size:14.5px;color:var(--ink-3);}
+.meta-grid .v{font-size:17.5px;font-weight:600;margin-top:2px;font-variant-numeric:lining-nums tabular-nums;}
+.twrap{margin-top:12px;} .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:15.5px;font-variant-numeric:lining-nums tabular-nums;}
+th,td{padding:9px 11px;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;}
+th:first-child,td:first-child{text-align:left;}
+thead th{background:var(--ground-deep);font-weight:600;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr.total td{font-weight:600;background:var(--ground-deep);}
+.r{text-align:right;} .up{color:var(--up);font-weight:600;} .down{color:var(--down);font-weight:600;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:11px;margin-top:12px;}
+.kpi{background:var(--ground);border:1px solid var(--hair);border-radius:4px;padding:13px 14px 12px;position:relative;}
+.kpi.gloss::before{content:"";position:absolute;top:0;left:14px;right:14px;height:1px;background:var(--brass);} /* L3 亮点② */
+.kpi .lbl{font-size:14.5px;color:var(--ink-3);}
+.kpi .val{font-size:clamp(21px,3vw,26px);font-weight:700;margin:4px 0 2px;font-family:var(--num);
+  font-variant-numeric:lining-nums tabular-nums;}
+.kpi .chg{font-size:14.5px;font-weight:600;}
+.kpi .sub{font-size:14.5px;color:var(--ink-3);margin-top:6px;line-height:1.65;}
+.chart{margin-top:14px;background:var(--ground);border:1px solid var(--hair);border-radius:4px;padding:14px;}
+.chart h4{margin:0 0 4px;}
+.chart .cap{font-size:14.5px;color:var(--ink-3);margin-top:9px;line-height:1.7;}
+.stack{display:flex;height:38px;border-radius:3px;overflow:hidden;border:1px solid var(--hair);margin:12px 0 0;}
+.seg{display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;}
+.legend{display:flex;flex-wrap:wrap;gap:7px 14px;margin-top:11px;font-size:14.5px;color:var(--ink-2);}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle;}
+.pairs{margin-top:12px;} .pair{margin-bottom:9px;}
+.pair .nm{font-size:15.5px;font-weight:600;margin-bottom:5px;}
+.pair .row{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.pair .tag{flex:0 0 66px;font-size:14px;color:var(--ink-3);}
+.pair .track{flex:1;height:14px;background:var(--ground-deep);border-radius:3px;overflow:hidden;}
+.pair .fill{height:100%;border-radius:3px;}
+.pair .numr{flex:0 0 52px;font-size:14.5px;text-align:right;font-weight:600;font-variant-numeric:lining-nums tabular-nums;}
+.vbar{display:flex;align-items:flex-end;justify-content:space-around;gap:10px;height:176px;margin-top:14px;border-bottom:1px solid var(--hair);}
+.vb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;}
+.vb .bar{width:100%;max-width:62px;border-radius:4px 4px 0 0;}
+.vb .top{font-size:14.5px;font-weight:700;margin-bottom:5px;font-variant-numeric:lining-nums tabular-nums;}
+.vb .cap2{font-size:14px;color:var(--ink-3);margin-top:8px;text-align:center;line-height:1.45;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:11px;margin-top:12px;}
+.card{background:var(--ground);border:1px solid var(--hair);border-radius:4px;padding:14px;}
+.card .k2{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-ink);}
+.card h3,.card h4{margin:4px 0 6px;font-size:17px;}
+.card p{margin:0;font-size:16px;color:var(--ink-2);}
+.card .tags{margin-top:7px;font-size:14px;color:var(--ink-3);}
+.insights{margin-top:12px;display:grid;gap:11px;}
+.ins{background:var(--ground);border:1px solid var(--hair);border-left:3px solid var(--clay);border-radius:4px;padding:13px 15px 14px;}
+.ins-h{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.ins-n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);
+  font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+.ins-h h4{margin:0;font-size:17px;}
+.ins p{margin:0;font-size:16px;line-height:1.8;}
+.ins-e{margin-top:8px;padding-top:8px;border-top:1px dashed var(--hair);font-size:14.5px;color:var(--ink-3);line-height:1.7;}
+.quote{background:var(--ground-deep);border-left:3px solid var(--brass);border-radius:0 4px 4px 0;padding:13px 15px;margin-top:11px;}
+.quote p{margin:0;font-size:16.5px;font-family:var(--serif);}
+.quote cite{display:block;margin-top:6px;font-size:14.5px;color:var(--ink-3);font-style:normal;}
+.actions{margin-top:12px;display:grid;gap:9px;}
+.action{display:flex;gap:12px;align-items:flex-start;background:var(--ground);border:1px solid var(--hair);border-radius:4px;padding:12px 14px;}
+.action .n{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--surface);
+  font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+.action h4{margin:0 0 3px;font-size:16.5px;}
+.action p{margin:0;font-size:16px;color:var(--ink-2);}
+.disc{font-size:14.5px;color:var(--ink-2);background:var(--ground-deep);border-radius:4px;padding:13px 15px;margin-top:12px;line-height:1.8;}
+.disc b{color:var(--clay-deep);}
+.badge{display:inline-block;font-size:13.5px;font-weight:600;border-radius:2px;padding:2px 8px;border:1px solid var(--hair);white-space:nowrap;}
+.judge{white-space:nowrap;width:1%;}
+.badge.t{background:var(--clay);color:var(--surface);border-color:var(--clay);}
+.badge.h{color:var(--down);border-color:var(--down);}
+.q{display:flex;align-items:baseline;gap:10px;margin:22px 0 9px;padding:10px 15px;background:var(--ground-deep);
+  border-left:3px solid var(--ink);border-radius:0 4px 4px 0;}
+.q .q-num{flex:0 0 auto;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--clay-deep);line-height:1;}
+.q .q-text{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em;}
+.q + p{margin-top:6px;color:var(--ink-2);}
+footer{position:relative;z-index:2;text-align:center;color:var(--ink-3);font-size:14.5px;padding:14px 16px 30px;letter-spacing:.05em;}
+@media (max-width:640px){
+  .hero-inner{padding:20px 16px;}
+  section{padding:20px 14px 16px;margin-bottom:13px;}
+  th,td{white-space:normal;} .tw table{min-width:520px;}
+  .vbar{height:158px;}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">【栏目标签 · 英文】</span>
+    <h1>【主标题】</h1>
+    <p class="sub">【一句话导语：最重要的正反两面】</p>
+    <p class="byline">【副信息：代码 / 行业 / 期间 / 日期】</p>
+  </div>
+</header>
+<main>
+
+  <section>
+    <div class="bookmark"><span class="num">01</span>【区块名】</div>
+    <h2 class="sec-title"><span class="en">Section Title</span>【区块标题】</h2>
+    <div class="meta-grid">
+      <div class="cell"><div class="k">【字段】</div><div class="v">【值】</div></div>
+      <div class="cell"><div class="k">【字段】</div><div class="v">【值】</div></div>
+      <div class="cell"><div class="k">【字段】</div><div class="v">【值】</div></div>
+    </div>
+    <p class="one-liner">【一句话总结：属分析结论，不加引号】</p>
+    <p class="note">单位／来源说明。</p>
+  </section>
+
+  <section>
+    <div class="bookmark"><span class="num">02</span>关键数据</div>
+    <h2 class="sec-title"><span class="en">Key Figures</span>【区块标题】</h2>
+    <div class="kpis">
+      <!-- 全页最多 2 处 .gloss（1px 哑光古铜线）；这是其中一处的用法示例 -->
+      <div class="kpi gloss"><div class="lbl">【指标名】</div><div class="val">【数值】</div><div class="chg up">+【x】%</div><div class="sub">【补充说明】</div></div>
+      <div class="kpi"><div class="lbl">【指标名】</div><div class="val">【数值】</div><div class="chg down">−【x】pct</div><div class="sub">【补充说明】</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="bookmark"><span class="num">03</span>数据表</div>
+    <h2 class="sec-title"><span class="en">Table</span>【区块标题】</h2>
+    <div class="twrap"><div class="tw">
+      <table>
+        <thead><tr><th>指标</th><th class="r">【基期】</th><th class="r">【本期】</th><th class="r">同比</th></tr></thead>
+        <tbody>
+          <tr><td>【指标】</td><td class="r">【值】</td><td class="r">【值】</td><td class="r up">+【x】%</td></tr>
+          <tr><td>【指标】</td><td class="r">【值】</td><td class="r">【值】</td><td class="r down">−【x】pct</td></tr>
+          <tr class="total"><td>【合计】</td><td class="r">【值】</td><td class="r">【值】</td><td class="r up">+【x】%</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+    <p class="note">自算：同比＝（本期−基期）÷基期；口径【累计/单季】须 inline 标注。</p>
+  </section>
+
+  <section>
+    <div class="bookmark"><span class="num">04</span>图表</div>
+    <h2 class="sec-title"><span class="en">Charts</span>【区块标题】</h2>
+    <div class="chart">
+      <h4>【图表标题】</h4>
+      <div class="stack">
+        <div class="seg" style="width:53%;background:#332e26;color:#f9f6f0">53.0%</div>
+        <div class="seg" style="width:23%;background:#4e4638;color:#f9f6f0">23.0%</div>
+        <div class="seg" style="width:15%;background:#8d7550;color:#f9f6f0">15.0%</div>
+        <div class="seg" style="width:9%;background:#c6bca8;color:#161412">9.0%</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#332e26"></i>【分类 A】53.0%</span>
+        <span><i style="background:#4e4638"></i>【分类 B】23.0%</span>
+        <span><i style="background:#8d7550"></i>【分类 C】15.0%</span>
+        <span><i style="background:#c6bca8"></i>【其他】9.0%</span>
+      </div>
+      <p class="cap">铁律：图表一律用<b>同色系明度梯度</b>（墨→弱墨→古铜→发丝），禁用高饱和撞色。口径与来源写在这里。</p>
+    </div>
+    <div class="chart">
+      <h4>【对照条标题】</h4>
+      <div class="pairs">
+        <div class="pair">
+          <div class="nm">【口径 A】</div>
+          <div class="row"><span class="tag">【维度 1】</span><span class="track"><span class="fill" style="width:23%;background:#9a7b4a"></span></span><span class="numr">23.0%</span></div>
+          <div class="row"><span class="tag">【维度 2】</span><span class="track"><span class="fill" style="width:61%;background:#332e26"></span></span><span class="numr">61.0%</span></div>
+        </div>
+      </div>
+      <p class="cap">自算式与来源。</p>
+    </div>
+    <div class="chart">
+      <h4>【柱状图标题】</h4>
+      <div class="vbar">
+        <div class="vb"><div class="top">【值】</div><div class="bar" style="height:90%;background:#9a7b4a"></div><div class="cap2">【标签】</div></div>
+        <div class="vb"><div class="top">【值】</div><div class="bar" style="height:83%;background:#332e26"></div><div class="cap2">【标签】</div></div>
+      </div>
+      <p class="cap">口径提示：累计 / 单季不可混比。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="bookmark"><span class="num">05</span>论述</div>
+    <h2 class="sec-title"><span class="en">Prose</span>【区块标题】</h2>
+    <div class="q"><span class="q-num">①</span><span class="q-text">【问题式小节标题：问句与答案分层用 .q】</span></div>
+    <p>【答案正文。这是散文型产物（如一页纸四问）的写法：问句用 .q 凸显，答案紧随其后。】</p>
+    <h3>【普通小节标题 h3】</h3>
+    <p>【正文段落。】</p>
+    <div class="cards">
+      <div class="card"><div class="k2">TAG</div><h3>【标题】</h3><p>【正文】</p><div class="tags">【补充】</div></div>
+      <div class="card"><div class="k2">TAG</div><h3>【标题】</h3><p>【正文】</p><div class="tags">【补充】</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="bookmark"><span class="num">06</span>判定</div>
+    <h2 class="sec-title"><span class="en">Judgement</span>【区块标题】</h2>
+    <div class="twrap"><div class="tw">
+      <table>
+        <thead><tr><th>维度</th><th class="judge">判定</th><th>关键证据</th></tr></thead>
+        <tbody>
+          <tr><td>【维度】</td><td class="judge"><span class="badge t">【关注】</span></td><td>【证据】</td></tr>
+          <tr><td>【维度】</td><td class="judge"><span class="badge h">【通过】</span></td><td>【证据】</td></tr>
+        </tbody>
+      </table>
+    </div></div>
+    <p class="note">判定列用 <code>.judge</code>（窄列 + 不换行），徽标用 <code>.badge</code>，保证单行显示。</p>
+  </section>
+
+  <section>
+    <div class="bookmark"><span class="num">07</span>洞察</div>
+    <h2 class="sec-title"><span class="en">Insights</span>【区块标题】</h2>
+    <div class="insights">
+      <div class="ins">
+        <div class="ins-h"><span class="ins-n">1</span><h4>【洞察标题】</h4></div>
+        <p>【结论陈述句：基于本期数据得出的判断，非引语，不加引号】</p>
+        <div class="ins-e">依据：【数据 / 口径 / 来源分级】</div>
+      </div>
+    </div>
+    <!-- 只有真实引语（书摘 / 管理层原话 / 公告原文）才用引号块：
+    <div class="quote"><p>【原话】</p><cite>——【出处】</cite></div>
+    -->
+  </section>
+
+  <section>
+    <div class="bookmark"><span class="num">08</span>跟踪</div>
+    <h2 class="sec-title"><span class="en">Watchlist</span>【区块标题】</h2>
+    <div class="actions">
+      <div class="action"><div class="n">1</div><div><h4>【关注点】</h4><p>【说明】</p></div></div>
+      <div class="action"><div class="n">2</div><div><h4>【关注点】</h4><p>【说明】</p></div></div>
+    </div>
+    <div class="disc"><b>数据来源与口径 —</b> 【来源分级与自算说明】<br><b>免责声明 —</b> 【非投资建议声明】</div>
+  </section>
+
+</main>
+<footer>【页脚：标题 · 标的 · 期间 · 数据截止日】</footer>
+</body>
+</html>

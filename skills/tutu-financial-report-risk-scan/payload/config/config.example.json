@@ -1,0 +1,30 @@
+{
+  "$comment": "财报排雷 配置模板。复制本文件为 config.json 后按需填写。密钥一律通过环境变量注入，禁止写入任何密钥明文。排雷部分规则需要多年期数据（连续2-3年序列、R061需10年），接口需支持按年份拉取。",
+  "data_source": {
+    "mode": "manual",
+    "api": {
+      "base_url": "",
+      "api_key_env": "FR_RISKSCAN_API_KEY",
+      "auth_style": "bearer",
+      "timeout_seconds": 30,
+      "retry": 2,
+      "endpoints": {
+        "quote": "/quote?code={code}",
+        "financials": "/financials?code={code}&years={years}",
+        "holders": "/holders?code={code}",
+        "audit": "/audit?code={code}",
+        "news": "/news?code={code}&days={days}"
+      }
+    },
+    "public_sources": [
+      "公司年报/季报原文（IR页面）",
+      "交易所披露平台（上交所/深交所/港交所披露易/SEC EDGAR）",
+      "审计报告原文"
+    ]
+  },
+  "report": {
+    "format": "html",
+    "directory": "./output",
+    "naming_pattern": "{公司名}_财报排雷报告.html"
+  }
+}

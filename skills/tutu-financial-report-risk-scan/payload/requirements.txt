@@ -1,0 +1,13 @@
+# 财报排雷 financial-report-risk-scan — 依赖清单
+#
+# 本技能包为 AI 助手指令型技能（prompt-based skill），核心运行依赖仅为：
+#   一个支持自定义指令/技能的 AI 助手（SeaWork / SeaWork / Claude / ChatGPT 等均可）
+#
+# 无 Python 运行时硬依赖。以下仅为可选项：
+#
+# [可选] 自行编写数据接口适配脚本时的常见依赖（按需安装，技能本身不需要）：
+# requests>=2.28
+#
+# [可选] 配置 HTTP 数据接口（config/config.json + 环境变量密钥 FR_RISKSCAN_API_KEY）。
+#        注意：部分规则需要多年期数据（连续2-3年序列、R061需10年），
+#        接口需支持按年份拉取；不配置时默认手工数据模式（零配置可用）。
